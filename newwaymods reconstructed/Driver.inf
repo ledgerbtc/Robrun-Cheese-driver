@@ -1,0 +1,42 @@
+; Driver.inf - reconstructed skeleton for Driver.sys
+[Version]
+Signature="$WINDOWS NT$"
+Class=Unknown
+ClassGuid={4d36e97e-e325-11ce-bfc1-08002be10318}
+Provider=%ProviderName%
+; CatalogFile omitted: no signed catalog (Driver.cat) is generated in this tree.
+; A WDK build + signature step would produce and reference Driver.cat; unsigned
+; drivers will not load on a production Windows kernel.
+DriverVer=01/01/2024,1.0.0.0
+
+[DestinationDirs]
+DefaultDestDir=12
+
+[Manufacturer]
+%ProviderName%=Standard,NTx86,NTamd64
+
+[Standard.NTx86]
+%DeviceName%=Driver_Inst, *ReconstructedDriver
+
+[Standard.NTamd64]
+%DeviceName%=Driver_Inst, *ReconstructedDriver
+
+[Driver_Inst.NT]
+CopyFiles=Driver_CopyFiles
+
+[Driver_Inst.NT.Services]
+AddService=Driver,0x00000002,Driver_Service_Inst
+
+[Driver_Service_Inst]
+DisplayName=%DeviceName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\Driver.sys
+
+[Driver_CopyFiles]
+Driver.sys
+
+[Strings]
+ProviderName="Reconstructed"
+DeviceName="Reconstructed Driver"
